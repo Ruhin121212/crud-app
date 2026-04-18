@@ -14,7 +14,7 @@ export default function AddEmployee() {
     position: "",
   });
 
-  const [loading, setLoading] = useState(false); // 🔥 for button state
+  const [loading, setLoading] = useState(false);
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -33,12 +33,10 @@ export default function AddEmployee() {
         body: JSON.stringify(form),
       });
 
-      await res.json(); // ✅ wait for server
+      await res.json();
 
-      // ✅ go back and force refresh
       router.push("/");
       router.refresh();
-
     } catch (error) {
       console.log("Error:", error);
     } finally {
@@ -47,31 +45,79 @@ export default function AddEmployee() {
   };
 
   return (
-    <div className="min-h-screen bg-white flex items-center justify-center">
-      <div className="w-full max-w-xl border rounded-lg p-8 shadow-sm">
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-100 flex items-center justify-center px-4 py-10">
 
-        <h1 className="text-2xl font-semibold mb-6 text-center">
+      {/* Card */}
+      <div className="w-full max-w-2xl bg-white border border-gray-200 rounded-2xl shadow-lg p-6 sm:p-10">
+
+        {/* Title */}
+        <h1 className="text-2xl sm:text-3xl font-bold text-center text-gray-800 mb-8">
           Add New Employee
         </h1>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        {/* Form */}
+        <form onSubmit={handleSubmit} className="space-y-5">
 
-          <input type="text" name="name" placeholder="Name" onChange={handleChange} className="w-full border p-3 rounded" required />
-          <input type="email" name="email" placeholder="Email" onChange={handleChange} className="w-full border p-3 rounded" required />
-          <input type="text" name="phone" placeholder="Phone" onChange={handleChange} className="w-full border p-3 rounded" required />
-          <input type="text" name="address" placeholder="Address" onChange={handleChange} className="w-full border p-3 rounded" required />
-          <input type="text" name="position" placeholder="Position" onChange={handleChange} className="w-full border p-3 rounded" required />
+          {/* Inputs Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
 
+            <input
+              type="text"
+              name="name"
+              placeholder="Full Name"
+              onChange={handleChange}
+              className="w-full border border-gray-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-orange-400 transition"
+              required
+            />
+
+            <input
+              type="email"
+              name="email"
+              placeholder="Email Address"
+              onChange={handleChange}
+              className="w-full border border-gray-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-orange-400 transition"
+              required
+            />
+
+            <input
+              type="text"
+              name="phone"
+              placeholder="Phone Number"
+              onChange={handleChange}
+              className="w-full border border-gray-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-orange-400 transition"
+              required
+            />
+
+            <input
+              type="text"
+              name="position"
+              placeholder="Position"
+              onChange={handleChange}
+              className="w-full border border-gray-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-orange-400 transition"
+              required
+            />
+          </div>
+
+          {/* Address full width */}
+          <input
+            type="text"
+            name="address"
+            placeholder="Address"
+            onChange={handleChange}
+            className="w-full border border-gray-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-orange-400 transition"
+            required
+          />
+
+          {/* Button */}
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-[#ED8C4B] text-white py-3 rounded font-medium hover:opacity-90 transition"
+            className="w-full bg-gradient-to-r from-orange-500 to-orange-400 text-white py-3 rounded-lg font-semibold shadow-md hover:shadow-lg hover:scale-[1.01] transition disabled:opacity-60 disabled:cursor-not-allowed"
           >
-            {loading ? "Saving..." : "Save Employee"}
+            {loading ? "Saving Employee..." : "Save Employee"}
           </button>
 
         </form>
-
       </div>
     </div>
   );

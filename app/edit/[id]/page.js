@@ -5,7 +5,7 @@ import { useRouter, useParams } from "next/navigation";
 
 export default function EditEmployee() {
   const router = useRouter();
-  const params = useParams(); // ✅ FIX
+  const params = useParams();
   const id = params.id;
 
   const [loading, setLoading] = useState(true);
@@ -18,7 +18,7 @@ export default function EditEmployee() {
     position: "",
   });
 
-  // 🔥 Fetch employee
+  // Fetch employee
   useEffect(() => {
     if (!id) return;
 
@@ -45,7 +45,6 @@ export default function EditEmployee() {
     fetchEmployee();
   }, [id]);
 
-  // input handler
   const handleChange = (e) => {
     setFormData((prev) => ({
       ...prev,
@@ -53,7 +52,6 @@ export default function EditEmployee() {
     }));
   };
 
-  // update
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -73,25 +71,87 @@ export default function EditEmployee() {
     }
   };
 
+  // 🔥 Modern loading UI
   if (loading) {
-    return <div className="p-10">Loading...</div>;
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-50 to-gray-100">
+        <div className="text-center">
+          <div className="w-12 h-12 border-4 border-orange-400 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+          <p className="text-gray-600 font-medium">Loading employee data...</p>
+        </div>
+      </div>
+    );
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50">
-      <form onSubmit={handleSubmit} className="bg-white p-6 w-[400px] shadow">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-50 via-white to-gray-100 px-4 py-10">
 
-        <input name="name" value={formData.name} onChange={handleChange} className="border p-2 w-full mb-2" />
-        <input name="email" value={formData.email} onChange={handleChange} className="border p-2 w-full mb-2" />
-        <input name="phone" value={formData.phone} onChange={handleChange} className="border p-2 w-full mb-2" />
-        <input name="address" value={formData.address} onChange={handleChange} className="border p-2 w-full mb-2" />
-        <input name="position" value={formData.position} onChange={handleChange} className="border p-2 w-full mb-4" />
+      {/* Card */}
+      <div className="w-full max-w-2xl bg-white border border-gray-200 rounded-2xl shadow-lg p-6 sm:p-10">
 
-        <button className="bg-orange-500 text-white px-4 py-2 w-full">
+        {/* Title */}
+        <h1 className="text-2xl sm:text-3xl font-bold text-center text-gray-800 mb-8">
           Update Employee
-        </button>
+        </h1>
 
-      </form>
+        {/* Form */}
+        <form onSubmit={handleSubmit} className="space-y-5">
+
+          {/* Grid Inputs */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+            <input
+              name="name"
+              value={formData.name}
+              onChange={handleChange}
+              placeholder="Full Name"
+              className="w-full border border-gray-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-orange-400 transition"
+            />
+
+            <input
+              name="email"
+              value={formData.email}
+              onChange={handleChange}
+              placeholder="Email Address"
+              className="w-full border border-gray-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-orange-400 transition"
+            />
+
+            <input
+              name="phone"
+              value={formData.phone}
+              onChange={handleChange}
+              placeholder="Phone Number"
+              className="w-full border border-gray-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-orange-400 transition"
+            />
+
+            <input
+              name="position"
+              value={formData.position}
+              onChange={handleChange}
+              placeholder="Position"
+              className="w-full border border-gray-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-orange-400 transition"
+            />
+          </div>
+
+          {/* Address full width */}
+          <input
+            name="address"
+            value={formData.address}
+            onChange={handleChange}
+            placeholder="Address"
+            className="w-full border border-gray-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-orange-400 transition"
+          />
+
+          {/* Button */}
+          <button
+            type="submit"
+            className="w-full bg-gradient-to-r from-orange-500 to-orange-400 text-white py-3 rounded-lg font-semibold shadow-md hover:shadow-lg hover:scale-[1.01] transition"
+          >
+            Update Employee
+          </button>
+
+        </form>
+      </div>
     </div>
   );
 }
